@@ -1,0 +1,6 @@
+# dsh-guard 自带挂载声明：规则表放 ~/.dsh/memcore/guard.json
+- insert:
+    - id: guard
+      name: dsh-guard
+      config:
+        enabled: true
