@@ -1,0 +1,69 @@
+{
+  "_note": "按顺序匹配，第一条命中就拦。pattern 在 command/code/script/cmd 上找；unless 命中则放行；tool 表示按工具名拦。",
+  "rules": [
+    {
+      "id": "del-rd",
+      "pattern": "\\brd\\s+/s|\\bdel\\s+/[sfq]",
+      "why": "命令行递归删除，不可恢复"
+    },
+    {
+      "id": "del-recursive-repo",
+      "pattern": "Remove-Item[^\\n]*(-Recurse|-Force)[^\\n]*(Work|memory|Deepseek-Core|Deepseek\\\\)",
+      "unless": "-WhatIf",
+      "why": "递归或强制删工作区/记忆目录"
+    },
+    {
+      "id": "rm-root",
+      "pattern": "rm\\s+-[a-z]*[rf][a-z]*\\s+(/|~)(\\s|$|\\*)",
+      "why": "rm 根目录或家目录"
+    },
+    {
+      "id": "git-clean",
+      "pattern": "git\\s+clean\\s+-[a-z]*x",
+      "why": "git clean -x 会删未跟踪文件"
+    },
+    {
+      "id": "kill-dsh",
+      "pattern": "(taskkill|Stop-Process)[^\\n]*[Dd]eepseek",
+      "why": "杀 DSH 客户端进程"
+    },
+    {
+      "id": "outbound-file",
+      "tool": "qqbot_send_file",
+      "why": "对外发送文件"
+    }
+  ],
+  "frequency": {
+    "enabled": true,
+    "windowSec": 600,
+    "maxPerTool": 30,
+    "maxSameCommand": 3
+  },
+  "quiet": {
+    "enabled": true,
+    "from": 23,
+    "to": 7,
+    "denyTools": [
+      "qqbot_send_file"
+    ]
+  },
+  "paths": {
+    "enabled": true,
+    "allowedRoots": [
+      "~/.dsh"
+    ],
+    "writeTools": [
+      "write",
+      "edit"
+    ],
+    "writeCommands": [
+      "Set-Content",
+      "Out-File",
+      "Add-Content",
+      "Copy-Item",
+      "Move-Item",
+      "New-Item",
+      "Rename-Item"
+    ]
+  }
+}
