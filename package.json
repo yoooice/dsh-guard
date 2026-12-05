@@ -1,0 +1,20 @@
+{
+  "name": "dsh-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "工具执行前的条件反射：正则命中就拦，不调模型、不花 token",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}
